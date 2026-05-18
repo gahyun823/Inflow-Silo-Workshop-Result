@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inflow Silo OneTeam Alignment Archive</title>
+    <!-- 프리텐다드 폰트 적용 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- html2canvas 라이브러리 (포스터 이미지 저장용) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tossBlue: '#3182F6',
+                        tossBlueDark: '#1B64DA',
+                        tossDark: '#191F28',
+                        tossLight: '#F2F4F6',
+                        tossGray: '#8B95A1',
+                        tossBorder: '#E5E8EB',
+                        tossRed: '#FF3B30',
+                        tossGreen: '#2ECC71',
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Pretendard', sans-serif;
+            letter-spacing: -0.02em;
+        }
+        .active-tab {
+            background-color: #3182F6;
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(49, 130, 246, 0.3);
+        }
+        .persona-great {
+            border-left: 4px solid #3182F6;
+        }
+        .persona-bad {
+            border-left: 4px solid #FF3B30;
+        }
+    </style>
+</head>
+<body class="bg-tossLight min-h-screen text-tossDark flex flex-col md:flex-row">
+
+    <!-- 사이드바 네비게이션 -->
+    <aside class="w-full md:w-80 bg-white border-r border-tossBorder flex flex-col justify-between p-6 shrink-0 md:sticky md:top-0 md:h-screen">
+        <div>
+            <!-- 로고 및 사일로 아이덴티티 -->
+            <div class="flex items-center gap-3 mb-8 pb-6 border-b border-tossBorder">
+                <div class="w-10 h-10 rounded-xl bg-tossBlue flex items-center justify-center text-white font-black text-xl shadow-lg shadow-tossBlue/20">
+                    IF
+                </div>
+                <div>
+                    <h1 class="text-lg font-black text-tossDark tracking-tight flex items-center gap-1">
+                        Inflow Silo <span class="bg-blue-100 text-tossBlue font-bold text-[10px] px-2 py-0.5 rounded">Core-Tech</span>
+                    </h1>
+                    <p class="text-xs text-tossGray font-medium">유입 및 가입 퍼널 그로스 파트</p>
+                </div>
+            </div>
+
+            <!-- 워크숍 아카이브 네비게이션 탭 -->
+            <nav class="space-y-1.5" id="navigation-tabs">
+                <button onclick="switchTab('poster')" id="btn-poster" class="active-tab w-full text-left px-4 py-3.5 rounded-xl font-bold flex items-center gap-3 transition-all duration-200">
+                    <i class="fa-solid fa-scroll text-lg"></i> 01. 그라운드 룰 포스터
+                </button>
+                <button onclick="switchTab('persona')" id="btn-persona" class="w-full text-left text-tossGray hover:bg-tossLight hover:text-tossDark px-4 py-3.5 rounded-xl font-bold flex items-center gap-3 transition-all duration-200">
+                    <i class="fa-solid fa-users-viewfinder text-lg"></i> 02. 동료 페르소나 (Great/Bad)
+                </button>
+                <button onclick="switchTab('kudos')" id="btn-kudos" class="w-full text-left text-tossGray hover:bg-tossLight hover:text-tossDark px-4 py-3.5 rounded-xl font-bold flex items-center gap-3 transition-all duration-200">
+                    <i class="fa-solid fa-gift text-lg"></i> 03. 칭찬 릴레이 (Kudos)
+                </button>
+            </nav>
+        </div>
+
+        <!-- 하단 사일로 서명 및 브랜딩 -->
+        <div class="bg-tossLight rounded-2xl p-4 border border-tossBorder mt-6 md:mt-0">
+            <p class="text-[10px] text-tossGray font-bold uppercase mb-1.5">OneTeam Workshop Result</p>
+            <div class="space-y-1 text-xs font-semibold text-tossDark">
+                <div class="flex justify-between"><span>정가현 (PO)</span> <span class="text-tossGray font-normal">Silo Leader</span></div>
+                <div class="flex justify-between"><span>김재원 / 홍승희</span> <span class="text-tossGray font-normal">Tech Engineers</span></div>
+                <div class="flex justify-between"><span>안재원 (Growth)</span> <span class="text-tossGray font-normal">Data Analyst</span></div>
+                <div class="flex justify-between"><span>이윤지 (Design)</span> <span class="text-tossGray font-normal">UX Researcher</span></div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-tossBorder text-center text-[10px] text-tossBlue font-black tracking-wider">
+                PROJECT D-TOSS WORKSPACE
+            </div>
+        </div>
+    </aside>
+
+    <!-- 메인 워크스페이스 뷰포트 -->
+    <main class="flex-1 p-6 md:p-10 max-w-5xl overflow-y-auto h-screen relative">
+
+        <!-- 헤더 브랜딩 바 -->
+        <header class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-8 pb-5 border-b border-tossBorder">
+            <div>
+                <span class="bg-tossBlue/10 text-tossBlue font-black text-[11px] px-3 py-1.5 rounded-full uppercase tracking-wider">D-Toss OneTeam Workshop Core Asset</span>
+                <h2 id="view-title" class="text-2xl font-black mt-2 text-tossDark">인플로우 사일로 그라운드 룰</h2>
+            </div>
+            <div class="text-left sm:text-right">
+                <p class="text-xs font-bold text-tossGray uppercase">Target Silo</p>
+                <p class="text-lg font-black text-tossBlue">Inflow Growth Team</p>
+            </div>
+        </header>
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: 그라운드 룰 포스터 (Ground Rules Poster) -->
+        <!-- ========================================================= -->
+        <section id="view-poster" class="space-y-6 block">
+            <div class="flex justify-between items-center bg-white p-4 rounded-2xl border border-tossBorder">
+                <p class="text-xs text-tossGray font-bold">💡 우측 하단의 플로팅 버튼이나 위 다운로드 버튼을 누르면 고화질 포스터를 다운받아 슬라이드에 바로 삽입할 수 있습니다.</p>
+                <button onclick="downloadPoster()" class="bg-tossBlue hover:bg-tossBlueDark text-white text-xs font-extrabold py-2.5 px-4 rounded-xl shadow-md flex items-center gap-1.5 transition-all duration-200">
+                    <i class="fa-solid fa-download"></i> 이미지로 저장
+                </button>
+            </div>
+
+            <!-- 포스터 캡처 박스 -->
+            <div id="poster-capture-area" class="bg-white rounded-3xl p-6 md:p-10 border border-tossBorder shadow-xl relative overflow-hidden max-w-3xl mx-auto">
+                
+                <!-- 탑 브랜딩 바 -->
+                <div class="flex justify-between items-center mb-6 border-b border-tossBorder pb-5">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-tossBlue text-white text-[9px] font-black px-2.5 py-1 rounded-full tracking-wider uppercase">Inflow Silo Protocol</span>
+                        <span class="text-tossGray text-xs font-bold">User Growth Division / Toss</span>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-tossDark font-black text-xs tracking-tight">Viva Republica</p>
+                    </div>
+                </div>
+
+                <!-- 메인 헤더 및 사일로 가치 선언 -->
+                <div class="mb-8">
+                    <h1 class="text-2xl md:text-3xl font-black text-tossDark leading-tight mb-2">
+                        인플로우 사일로 <span class="text-tossBlue">그라운드 룰</span>
+                    </h1>
+                    <p class="text-tossGray text-xs font-semibold leading-relaxed">
+                        “1,000만 명의 신규 유저가 단 1명의 이탈 없이 흐르게 만든다.”<br>
+                        가입 전환 퍼널 개선과 극단적인 유입 실험을 리드하는 인플로우 사일로 5인이 자발적으로 빚어낸 소통 약속입니다.
+                    </p>
+                </div>
+
+                <!-- 3대 그라운드 룰의 아주 세부적이고 촘촘한 세부 규정들 -->
+                <div class="space-y-5 text-left">
+                    
+                    <!-- RULE 01 -->
+                    <div class="bg-tossLight/50 rounded-2xl p-4 border border-tossBorder/60">
+                        <div class="flex items-start gap-3">
+                            <div class="bg-tossBlue text-white rounded-lg w-7 h-7 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                                01
+                            </div>
+                            <div class="space-y-2.5 w-full">
+                                <h3 class="text-sm font-bold text-tossDark flex items-center gap-1.5">
+                                    인플(Inflow)의 소통 타임라인 동기화 <span class="text-tossBlue font-normal text-[10px]">#Silo_SyncUp</span>
+                                </h3>
+                                <ul class="space-y-1.5 text-tossDark/85 text-[11px] leading-relaxed">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-tossBlue mt-1"><i class="fa-solid fa-circle-check text-[8px]"></i></span>
+                                        <div>
+                                            <strong class="font-extrabold text-tossDark">【5분 리액션 룰】</strong> 마케팅 트래픽 스파이크(Spike)에 즉시 실시간 대응이 가능하도록, 슬랙 멘션(@) 및 DM 확인 시 최대 5분 이내에 이모지 리액션(확인 완료)이나 “확인 중” 텍스트를 필수로 남긴다.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-tossBlue mt-1"><i class="fa-solid fa-circle-check text-[8px]"></i></span>
+                                        <div>
+                                            <strong class="font-extrabold text-tossDark">【맥락 있는 원클릭 호출】</strong> 무작정 대답을 기다리지 않는다. 용건, 기한과 함께 관련 Amplitude 대시보드 링크, Braze 캠페인 ID, Figma 디자인 시안을 첫 메시지에 한 번에 담아 전송한다.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-tossBlue mt-1"><i class="fa-solid fa-circle-check text-[8px]"></i></span>
+                                        <div>
+                                            <strong class="font-extrabold text-tossDark">【슬랙 스레드(Thread) 락】</strong> 채널 폭탄과 무의미한 가설 분산을 막기 위해, 특정 유저 유입 실험(A/B Test)에 관한 모든 분석과 피드백 대화는 최초 어젠다 글의 스레드 내에서만 종결한다.
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RULE 02 -->
+                    <div class="bg-tossLight/50 rounded-2xl p-4 border border-tossBorder/60">
+                        <div class="flex items-start gap-3">
+                            <div class="bg-tossBlue text-white rounded-lg w-7 h-7 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                                02
+                            </div>
+                            <div class="space-y-2.5 w-full">
+                                <h3 class="text-sm font-bold text-tossDark flex items-center gap-1.5">
+                                    DRI의 결정권을 존중하되 퍼널 및 실험 프로세스는 투명하게 아카이빙 <span class="text-tossBlue font-normal text-[10px]">#Asset_Transparency</span>
+                                </h3>
+                                <ul class="space-y-1.5 text-tossDark/85 text-[11px] leading-relaxed">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-tossBlue mt-1"><i class="fa-solid fa-circle-check text-[8px]"></i></span>
+                                        <div>
+                                            <strong class="font-extrabold text-tossDark">【일일 로그 릴레이】</strong> 매일 오후 6시 30분, 각자 담당한 DRI 영역(Growth 마케팅 예산 조정, 퍼널 실험 개발, UX 디자인)의 전환율 지표 변화와 내일의 병목 요소를 공유 채널에 슬림하게 3줄 아카이빙한다.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-tossBlue mt-1"><i class="fa-solid fa-circle-check text-[8px]"></i></span>
+                                        <div>
+                                            <strong class="font-extrabold text-tossDark">【의사결정 섀도잉 방지】</strong> 바이럴 이벤트(예: 바보티콘 등) 폭증으로 인한 긴급 서버 배포나 광고 집행 단기 조정 시, DRI가 결정한 배경 사항은 적용 후 2시간 이내에 반드시 사내 <code class="bg-tossBorder text-rose-500 px-1 py-0.5 rounded text-[9px] font-mono">#inflow-decision-log</code> 채널에 맥락을 박제한다.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-tossBlue mt-1"><i class="fa-solid fa-circle-check text-[8px]"></i></span>
+                                        <div>
+                                            <strong class="font-extrabold text-tossDark">【피그마/문서 수정 즉시 태깅】</strong> PO와 디자이너가 가입 전환율(CVR) 개선을 위해 화면 단계를 한 단계라도 축소하거나 UI를 수정할 경우, 즉시 수정 항목을 요약해 담당 프론트엔드/서버 개발자를 멘션 태그하여 데이터 오염을 방지한다.
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RULE 03 -->
+                    <div class="bg-tossLight/50 rounded-2xl p-4 border border-tossBorder/60">
+                        <div class="flex items-start gap-3">
+                            <div class="bg-tossBlue text-white rounded-lg w-7 h-7 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                                03
+                            </div>
+                            <div class="space-y-2.5 w-full">
+                                <h3 class="text-sm font-bold text-tossDark flex items-center gap-1.5">
+                                    정서적 연대는 강화하되, 조율은 감정 없이 규칙에 기반 <span class="text-tossBlue font-normal text-[10px]">#Rule_over_Emotion</span>
+                                </h3>
+                                <ul class="space-y-1.5 text-tossDark/85 text-[11px] leading-relaxed">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-tossBlue mt-1"><i class="fa-solid fa-circle-check text-[8px]"></i></span>
+                                        <div>
+                                            <strong class="font-extrabold text-tossDark">【그라운드 룰 기반 피드백】</strong> 인성적 비난은 엄격히 금지한다. "가현 님 피드백이 느려요"가 아닌, <span class="text-rose-500 font-semibold">"RULE 01번의 5분 리액션 약속이 지난 작업에서 누락되어 유입 퍼널 A안 배포 조율에 병목이 생겼습니다"</span>라고 합의된 가이드라인만 인용하여 피드백한다.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-tossBlue mt-1"><i class="fa-solid fa-circle-check text-[8px]"></i></span>
+                                        <div>
+                                            <strong class="font-extrabold text-tossDark">【지표 뒤의 헌신 칭찬】</strong> 매주 금요일 마지막 30분, 표면적인 가입 전환 지표에 직접 드러나지 않지만 묵묵히 기여한 동료(예: 보이지 않는 레거시 유입 코드 리팩토링, 마케팅 문구 수십 번 교체 등)를 Kudos 카드로 공유하고 감사를 전한다.
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-tossBlue mt-1"><i class="fa-solid fa-circle-check text-[8px]"></i></span>
+                                        <div>
+                                            <strong class="font-extrabold text-tossDark">【격주 1:1 미팅의 의무화】</strong> 사일로 리더(PO)와 팀원은 2주에 한 번 30분 동안 "현재 그라운드 룰 이행에 병목이나 정서적 스트레스가 없는지"를 점검하는 정성적 싱크를 의무 수행한다.
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- 하단 최종 약속 도장 및 전원 서명 -->
+                <div class="border-t border-tossBorder pt-4 mt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+                    <p class="text-tossGray text-[9px] text-center sm:text-left leading-relaxed">
+                        우리는 서로를 감시하지 않습니다. 다만 우리가 합의한 약속의 테두리 안에서<br class="hidden sm:inline">
+                        서로의 판단을 100% 신뢰하며 유저 성장을 위해 가장 빠르게 질주합니다.
+                    </p>
+                    <div class="flex items-center gap-2.5 bg-tossLight px-3 py-2 rounded-xl border border-tossBorder shrink-0">
+                        <div class="text-right">
+                            <p class="text-[8px] text-tossGray font-bold uppercase">Inflow Silo Confirmation</p>
+                            <p class="text-[10px] font-bold text-tossDark">김재원 안재원 이윤지 정가현 홍승희</p>
+                        </div>
+                        <div class="w-7 h-7 rounded-full bg-tossBlue flex items-center justify-center text-white font-black text-[9px] shadow-sm">
+                            디톡스
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: 동료 페르소나 (Great vs Bad) -->
+        <!-- ========================================================= -->
+        <section id="view-persona" class="space-y-6 hidden">
+            <div class="bg-white p-6 rounded-3xl border border-tossBorder shadow-sm">
+                <h3 class="text-lg font-black text-tossDark mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-id-card-clip text-tossBlue"></i> 인플로우 사일로 Great vs Bad 업무 페르소나
+                </h3>
+                <p class="text-xs text-tossGray mb-6 font-medium">
+                    특정 인물을 타겟팅하여 상처를 주는 것이 아닙니다. 동료를 비난하기 전, '우리가 지향하는 건강한 협업'의 자화상을 다 같이 시각화하여 스스로 부적절한 태도를 돌아보는 우회적 자아성찰 장치입니다.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- GREAT PERSONA CARD -->
+                    <div class="bg-blue-50/20 rounded-2xl border border-blue-100 p-6 flex flex-col justify-between">
+                        <div>
+                            <span class="bg-tossBlue text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider">
+                                We Want : 우리가 사랑하는 동료상
+                            </span>
+                            <div class="mt-4 space-y-3.5">
+                                <div class="bg-white p-4 rounded-xl border border-blue-100/50 shadow-sm flex items-start gap-3">
+                                    <span class="text-tossBlue text-base mt-0.5"><i class="fa-solid fa-circle-check"></i></span>
+                                    <div>
+                                        <p class="text-xs font-bold text-tossDark">업무 맥락을 친절하게 공유하는 동료</p>
+                                        <p class="text-[11px] text-tossGray mt-1 leading-relaxed">"수정이 완료되었습니다" 한 마디로 끝내지 않고, Amplitude 지표 분석 화면과 왜 이런 결정을 했는지 스레드로 맥락을 정교하게 박아주는 동료</p>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-blue-100/50 shadow-sm flex items-start gap-3">
+                                    <span class="text-tossBlue text-base mt-0.5"><i class="fa-solid fa-circle-check"></i></span>
+                                    <div>
+                                        <p class="text-xs font-bold text-tossDark">실패한 실험에서도 배움을 끄집어내는 동료</p>
+                                        <p class="text-[11px] text-tossGray mt-1 leading-relaxed">이번 가입 단계 단축 실험이 비록 이탈율 개선에는 실패했더라도, '유입 경로별 행동 패턴 분석 데이터'라는 뼈아픈 자산을 친절하게 정리해 주는 동료</p>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-blue-100/50 shadow-sm flex items-start gap-3">
+                                    <span class="text-tossBlue text-base mt-0.5"><i class="fa-solid fa-circle-check"></i></span>
+                                    <div>
+                                        <p class="text-xs font-bold text-tossDark">Figma/문서 수정 즉시 관련 테크에 태깅해 주는 동료</p>
+                                        <p class="text-[11px] text-tossGray mt-1 leading-relaxed">기획이나 디테일한 UI를 변경하는 순간, "개발 단계에서 데이터 누수 안 나게 Braze 코어 태그 바꾼 부분 기획서와 피그마에 수정해 두었습니다"라며 관련 엔지니어를 즉각 소환하는 동료</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-blue-100 flex items-center justify-between text-xs text-tossBlue font-bold">
+                            <span>핵심 가치 키워드</span>
+                            <span class="bg-blue-100/50 px-2 py-1 rounded">#맥락_투명성 #신속_싱크업</span>
+                        </div>
+                    </div>
+
+                    <!-- BAD PERSONA CARD -->
+                    <div class="bg-red-50/20 rounded-2xl border border-red-100 p-6 flex flex-col justify-between">
+                        <div>
+                            <span class="bg-tossRed text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider">
+                                We Avoid : 우리가 지향하지 않는 동료상
+                            </span>
+                            <div class="mt-4 space-y-3.5">
+                                <div class="bg-white p-4 rounded-xl border border-red-100/50 shadow-sm flex items-start gap-3">
+                                    <span class="text-tossRed text-base mt-0.5"><i class="fa-solid fa-circle-xmark"></i></span>
+                                    <div>
+                                        <p class="text-xs font-bold text-tossDark">맥락 없이 회의(Calendar)만 냅다 잡는 동료</p>
+                                        <p class="text-[11px] text-tossGray mt-1 leading-relaxed">무슨 아젠다인지, 어떤 사전 분석 자료를 읽어오고 준비해야 하는지에 대한 안내 일절 없이 덜렁 회의 링크만 캘린더에 꽂는 동료</p>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-red-100/50 shadow-sm flex items-start gap-3">
+                                    <span class="text-tossRed text-base mt-0.5"><i class="fa-solid fa-circle-xmark"></i></span>
+                                    <div>
+                                        <p class="text-xs font-bold text-tossDark">Jira나 커밋 메시지에 '수정'이라고만 적는 동료</p>
+                                        <p class="text-[11px] text-tossGray mt-1 leading-relaxed">어떤 퍼널 단계의 코드가 어떻게 바뀌어 가입 CVR 수치에 영향을 주는지 알 수 없게 "기획 수정", "코드 고침"으로 끝내어 다음 사람의 추적 비용을 늘리는 동료</p>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-red-100/50 shadow-sm flex items-start gap-3">
+                                    <span class="text-tossRed text-base mt-0.5"><i class="fa-solid fa-circle-xmark"></i></span>
+                                    <div>
+                                        <p class="text-xs font-bold text-tossDark">채널 알림을 온전히 '읽씹'하는 소통 단절 동료</p>
+                                        <p class="text-[11px] text-tossGray mt-1 leading-relaxed">트래픽 급증 경보가 슬랙에 울리거나 담당 멘션이 불렸음에도 불구하고 아무런 확인 리액션(이모지)조차 남기지 않아 다른 사람의 의사결정을 하염없이 지연시키는 동료</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-red-100 flex items-center justify-between text-xs text-tossRed font-bold">
+                            <span>핵심 제거 키워드</span>
+                            <span class="bg-red-100/50 px-2 py-1 rounded">#암묵지_방치 #소통_섀도잉</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: 칭찬 릴레이 (Kudos Relay) -->
+        <!-- ========================================================= -->
+        <section id="view-kudos" class="space-y-6 hidden">
+            <div class="bg-white p-6 rounded-3xl border border-tossBorder shadow-sm">
+                <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-6">
+                    <div>
+                        <h3 class="text-lg font-black text-tossDark flex items-center gap-2">
+                            <i class="fa-solid fa-gift text-tossBlue"></i> 인플로우 사일로 칭찬 릴레이 (Kudos Board)
+                        </h3>
+                        <p class="text-xs text-tossGray mt-1 font-medium">
+                            개인 고과 평가가 없는 토스에서 원팀의 끈끈함과 '개인으로서의 정성적 가치'를 완벽히 충족해 주는 정서적 헌신 아카이빙입니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 팀원 5명의 선택 탭 -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-8">
+                    <button onclick="selectKudosMember('gahyeon')" id="member-btn-gahyeon" class="active-tab py-3.5 px-3 rounded-xl text-xs font-bold text-center transition-all duration-200">
+                        정가현 <span class="block text-[9px] opacity-80 mt-0.5">Product Owner</span>
+                    </button>
+                    <button onclick="selectKudosMember('jaewon_k')" id="member-btn-jaewon_k" class="bg-tossLight text-tossGray hover:bg-tossLight hover:text-tossDark py-3.5 px-3 rounded-xl text-xs font-bold text-center transition-all duration-200">
+                        김재원 <span class="block text-[9px] opacity-80 mt-0.5">Frontend Eng</span>
+                    </button>
+                    <button onclick="selectKudosMember('jaewon_a')" id="member-btn-jaewon_a" class="bg-tossLight text-tossGray hover:bg-tossLight hover:text-tossDark py-3.5 px-3 rounded-xl text-xs font-bold text-center transition-all duration-200">
+                        안재원 <span class="block text-[9px] opacity-80 mt-0.5">Data Analyst</span>
+                    </button>
+                    <button onclick="selectKudosMember('yunji')" id="member-btn-yunji" class="bg-tossLight text-tossGray hover:bg-tossLight hover:text-tossDark py-3.5 px-3 rounded-xl text-xs font-bold text-center transition-all duration-200">
+                        이윤지 <span class="block text-[9px] opacity-80 mt-0.5">UX Designer</span>
+                    </button>
+                    <button onclick="selectKudosMember('seunghee')" id="member-btn-seunghee" class="bg-tossLight text-tossGray hover:bg-tossLight hover:text-tossDark py-3.5 px-3 rounded-xl text-xs font-bold text-center transition-all duration-200">
+                        홍승희 <span class="block text-[9px] opacity-80 mt-0.5">Growth Engineer</span>
+                    </button>
+                </div>
+
+                <!-- 칭찬 상세 내용 동적 변환부 -->
+                <div class="bg-tossLight/50 rounded-2xl p-6 border border-tossBorder" id="kudos-content-area">
+                    <!-- 기본 활성화: 정가현 (PO) -->
+                    <div class="flex flex-col md:flex-row gap-6 items-start">
+                        <div class="w-full md:w-56 bg-white p-5 rounded-xl border border-tossBorder shadow-sm shrink-0 text-center">
+                            <div class="w-14 h-14 bg-tossBlue/10 text-tossBlue rounded-full flex items-center justify-center mx-auto text-2xl font-black mb-3">
+                                PO
+                            </div>
+                            <h4 class="text-sm font-black text-tossDark">정가현 PO</h4>
+                            <p class="text-[10px] text-tossBlue font-bold mt-1">Product Owner / Silo Leader</p>
+                            <div class="mt-4 pt-4 border-t border-tossBorder text-[10px] text-tossGray text-left space-y-1">
+                                <p>• 의사결정 속도: <span class="text-tossBlue font-bold">Excellent</span></p>
+                                <p>• 퍼널 최적화: <span class="text-tossBlue font-bold">18% CVR 개선</span></p>
+                            </div>
+                        </div>
+                        <div class="flex-1 space-y-4">
+                            <h5 class="text-xs font-black text-tossGray uppercase tracking-widest">Received Kudos Cards (동료들이 보낸 칭찬)</h5>
+                            
+                            <div class="bg-white p-4 rounded-xl border border-tossBorder shadow-sm relative">
+                                <span class="absolute top-4 right-4 text-tossBlue/20 text-3xl"><i class="fa-solid fa-quote-right"></i></span>
+                                <p class="text-xs text-tossDark leading-relaxed">"가입 퍼널 단계 기획할 때 유저 이탈율을 정말 꼼꼼하게 챙겨줘서 Tech팀 개발 진행할 때 너무 든든했어요. 언제나 날카로운 지표로 중심을 잡아주는 탁월한 리더십 최고!"</p>
+                                <p class="text-[10px] text-tossGray mt-2 font-bold">— 이윤지 UX Designer</p>
+                            </div>
+
+                            <div class="bg-white p-4 rounded-xl border border-tossBorder shadow-sm relative">
+                                <span class="absolute top-4 right-4 text-tossBlue/20 text-3xl"><i class="fa-solid fa-quote-right"></i></span>
+                                <p class="text-xs text-tossDark leading-relaxed">"매번 슬랙 스레드를 칼같이 정리해 주고, 중요 의사결정 이력을 `Decision Log`에 깔끔하게 아카이빙해 줘서 중간에 투입된 파트원들도 맥락 파악이 너무 수월했습니다."</p>
+                                <p class="text-[10px] text-tossGray mt-2 font-bold">— 김재원 Frontend Engineer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 포스터 이미지 저장 전용 플로팅 액션 버튼 (포스터 외부에만 노출) -->
+    <div class="fixed bottom-6 right-6 z-50 shadow-2xl" id="floating-btn-area">
+        <button onclick="downloadPoster()" class="bg-tossBlue hover:bg-tossBlueDark text-white font-black py-4 px-6 rounded-full shadow-lg flex items-center gap-2 transition-all duration-200">
+            <i class="fa-solid fa-download"></i> 그라운드 룰 이미지(PNG) 저장
+        </button>
+    </div>
+
+    <script>
+        // 칭찬 카드 데이터 구조화
+        const kudosData = {
+            gahyeon: {
+                role: 'PO',
+                name: '정가현 PO',
+                title: 'Product Owner / Silo Leader',
+                meta: ['• 의사결정 속도: <span class="text-tossBlue font-bold">Excellent</span>', '• 퍼널 최적화: <span class="text-tossBlue font-bold">18% CVR 개선</span>'],
+                cards: [
+                    {
+                        text: "가입 퍼널 단계 기획할 때 유저 이탈율을 정말 꼼꼼하게 챙겨줘서 Tech팀 개발 진행할 때 너무 든든했어요. 언제나 날카로운 지표로 중심을 잡아주는 탁월한 리더십 최고!",
+                        sender: "이윤지 UX Designer"
+                    },
+                    {
+                        text: "매번 슬랙 스레드를 칼같이 정리해 주고, 중요 의사결정 이력을 `Decision Log`에 깔끔하게 아카이빙해 줘서 중간에 투입된 파트원들도 맥락 파악이 너무 수월했습니다.",
+                        sender: "김재원 Frontend Engineer"
+                    }
+                ]
+            },
+            jaewon_k: {
+                role: 'FE',
+                name: '김재원 님',
+                title: 'Frontend Engineer / Tech Core',
+                meta: ['• 개발 빌드속도: <span class="text-tossBlue font-bold">Top Class</span>', '• A/B 테스트 대응: <span class="text-tossBlue font-bold">100% 대응</span>'],
+                cards: [
+                    {
+                        text: "갑작스러운 A/B 테스트 개발 대응 요청에도 피로한 기색 없이 Braze 캠페인 기간을 완벽히 맞춰주셔서 감동했습니다. 이 속도는 토스 전체 챕터에서도 독보적이에요!",
+                        sender: "안재원 Data Analyst"
+                    },
+                    {
+                        text: "Figma 시안에 디자인 미세 픽셀 오차까지 기가 막히게 화면에 퍼펙트하게 구현해 주시는 디테일 함에 매번 감동하고 안심하며 디자인하고 있습니다.",
+                        sender: "이윤지 UX Designer"
+                    }
+                ]
+            },
+            jaewon_a: {
+                role: 'DA',
+                name: '안재원 님',
+                title: 'Data Analyst / Growth Solver',
+                meta: ['• 지표 가설 검증: <span class="text-tossBlue font-bold">Real-time</span>', '• 가용 툴: <span class="text-tossBlue font-bold">Amplitude/Braze</span>'],
+                cards: [
+                    {
+                        text: "Amplitude 대시보드에서 가입 퍼널의 치명적인 이탈 지점을 현미경처럼 분석해 주셔서 신규 실험 가설 도출 속도가 기존 대비 3배 이상 빨라졌습니다. 진짜 데이터 요정!",
+                        sender: "정가현 PO"
+                    },
+                    {
+                        text: "바보티콘 바이럴 이벤트 당시 쏟아지는 트래픽 지표를 매시간 시각화하여 팀원들에게 실시간 수치를 딜리버리해 주신 덕에 예산 최적화에 성공했습니다.",
+                        sender: "홍승희 Growth Engineer"
+                    }
+                ]
+            },
+            yunji: {
+                role: 'UX',
+                name: '이윤지 님',
+                title: 'UX Designer / User Researcher',
+                meta: ['• 유저 친화도: <span class="text-tossBlue font-bold">Excellent</span>', '• 푸시 알림 CTR: <span class="text-tossBlue font-bold">15% 상승</span>'],
+                cards: [
+                    {
+                        text: "가입 유입단계 첫 관문 푸시 알림 UI 시안을 유저 감성에 딱 맞게 뽑아주셔서, 지난주 가입 전환율(CVR) 및 CTR 지표가 15% 이상 기염을 토하며 상승했습니다!",
+                        sender: "정가현 PO"
+                    },
+                    {
+                        text: "피그마 마일스톤이랑 컴포넌트 구조를 너무 체계적으로 정규화해 주셔서 엔지니어링 파트에서 소통 단절 없이 바로 코드 작업 싱크를 맞출 수 있었습니다.",
+                        sender: "김재원 Frontend Engineer"
+                    }
+                ]
+            },
+            seunghee: {
+                role: 'GE',
+                name: '홍승희 님',
+                title: 'Growth Engineer / QA Core',
+                meta: ['• 레거시 리팩토링: <span class="text-tossBlue font-bold">100%</span>', '• 예외 버그 킬: <span class="text-tossBlue font-bold">Zero-defect</span>'],
+                cards: [
+                    {
+                        text: "주말 바이럴 유저 폭증했을 때 안 보이는 레거시 유입 코드를 긴급 리팩토링하고 완벽하게 배포해 주신 덕에 서버 한 번 죽지 않고 퍼널이 돌 수 있었습니다. 구원자 그 자체!",
+                        sender: "김재원 Frontend Engineer"
+                    },
+                    {
+                        text: "일반적인 QA 프로세스라면 그냥 넘어갔을 보이지 않는 특수 모바일 단말기 예외 오류까지 꼼꼼히 잡고 피드백해 주셔서 서비스 안정성 확보에 기여해 주셨습니다.",
+                        sender: "정가현 PO"
+                    }
+                ]
+            }
+        };
+
+        // 탭 전환 스크립트
+        function switchTab(viewId) {
+            // 모든 뷰 가리기
+            document.getElementById('view-poster').classList.add('hidden');
+            document.getElementById('view-persona').classList.add('hidden');
+            document.getElementById('view-kudos').classList.add('hidden');
+
+            // 타겟 뷰 표시
+            document.getElementById('view-' + viewId).classList.remove('hidden');
+
+            // 탭 스타일링 갱신
+            const buttons = document.querySelectorAll('#navigation-tabs button');
+            buttons.forEach(btn => {
+                btn.className = "w-full text-left text-tossGray hover:bg-tossLight hover:text-tossDark px-4 py-3.5 rounded-xl font-bold flex items-center gap-3 transition-all duration-200";
+            });
+            document.getElementById('btn-' + viewId).className = "active-tab w-full text-left px-4 py-3.5 rounded-xl font-bold flex items-center gap-3 transition-all duration-200";
+
+            // 헤더 제목 실시간 변경
+            const title = document.getElementById('view-title');
+            const floatingBtn = document.getElementById('floating-btn-area');
+            if (viewId === 'poster') {
+                title.innerText = "인플로우 사일로 그라운드 룰";
+                floatingBtn.classList.remove('hidden');
+            } else if (viewId === 'persona') {
+                title.innerText = "팀 선호 / 기피 업무 페르소나";
+                floatingBtn.classList.add('hidden');
+            } else if (viewId === 'kudos') {
+                title.innerText = "Kudos : 칭찬 릴레이 아카이브";
+                floatingBtn.classList.add('hidden');
+            }
+        }
+
+        // Kudos 멤버 변경 스크립트
+        function selectKudosMember(key) {
+            const member = kudosData[key];
+            const contentArea = document.getElementById('kudos-content-area');
+
+            // 모든 칭찬 릴레이 버튼 비활성화
+            const buttons = document.querySelectorAll('#view-kudos button[id^="member-btn-"]');
+            buttons.forEach(btn => {
+                btn.className = "bg-tossLight text-tossGray hover:bg-tossLight hover:text-tossDark py-3.5 px-3 rounded-xl text-xs font-bold text-center transition-all duration-200";
+            });
+            document.getElementById('member-btn-' + key).className = "active-tab py-3.5 px-3 rounded-xl text-xs font-bold text-center transition-all duration-200";
+
+            // 메타 데이터 생성
+            let metaHtml = '';
+            member.meta.forEach(item => {
+                metaHtml += `<p>${item}</p>`;
+            });
+
+            // 카드 리스트 생성
+            let cardsHtml = '';
+            member.cards.forEach(card => {
+                cardsHtml += `
+                    <div class="bg-white p-4 rounded-xl border border-tossBorder shadow-sm relative">
+                        <span class="absolute top-4 right-4 text-tossBlue/20 text-3xl"><i class="fa-solid fa-quote-right"></i></span>
+                        <p class="text-xs text-tossDark leading-relaxed">${card.text}</p>
+                        <p class="text-[10px] text-tossGray mt-2 font-bold">— ${card.sender}</p>
+                    </div>
+                `;
+            });
+
+            // 렌더링 영역 교체
+            contentArea.innerHTML = `
+                <div class="flex flex-col md:flex-row gap-6 items-start">
+                    <div class="w-full md:w-56 bg-white p-5 rounded-xl border border-tossBorder shadow-sm shrink-0 text-center">
+                        <div class="w-14 h-14 bg-tossBlue/10 text-tossBlue rounded-full flex items-center justify-center mx-auto text-2xl font-black mb-3">
+                            ${member.role}
+                        </div>
+                        <h4 class="text-sm font-black text-tossDark">${member.name}</h4>
+                        <p class="text-[10px] text-tossBlue font-bold mt-1">${member.title}</p>
+                        <div class="mt-4 pt-4 border-t border-tossBorder text-[10px] text-tossGray text-left space-y-1">
+                            ${metaHtml}
+                        </div>
+                    </div>
+                    <div class="flex-1 space-y-4">
+                        <h5 class="text-xs font-black text-tossGray uppercase tracking-widest">Received Kudos Cards (동료들이 보낸 칭찬)</h5>
+                        ${cardsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        // 포스터 다운로드 스크립트 (html2canvas 활용 고해상도 변환)
+        function downloadPoster() {
+            const target = document.getElementById('poster-capture-area');
+            const btn = document.querySelector('button[onclick="downloadPoster()"]');
+            const originalText = btn.innerHTML;
+            
+            // 로딩 표기
+            btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> 이미지 생성 중...';
+            btn.disabled = true;
+
+            // html2canvas 옵션 세팅 (고품질 PPT 렌더링용 2.5배 고해상도 스케일링 적용)
+            html2canvas(target, {
+                useCORS: true,
+                scale: 2.5,
+                backgroundColor: '#ffffff'
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'Toss_Inflow_Silo_Ground_Rules.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                
+                // 버튼 상태 원복
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }).catch(err => {
+                console.error('이미지 변환 실패:', err);
+                btn.innerHTML = '⚠️ 저장에 실패했습니다';
+                btn.disabled = false;
+                setTimeout(() => { btn.innerHTML = originalText; }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
+```
+eof
